@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Intraday Bulls — స్టాక్ మార్కెట్ భావనలు, చార్ట్‌లపై అవగాహన మరియు రిస్క్ మేనేజ్‌మెంట్ గురించి విద్యా సమాచారం.">
+  <title>Intraday Bulls | Market Education</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4507614372813969');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=4507614372813969&ev=PageView&noscript=1"
+  alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      color: #f5f7fb;
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(34, 211, 185, .17), transparent 38%),
+        radial-gradient(ellipse at 92% 88%, rgba(255, 151, 71, .16), transparent 35%),
+        #101522;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: max(14px, env(safe-area-inset-top)) 16px
+               max(12px, env(safe-area-inset-bottom));
+    }
+    .layout {
+      width: min(100%, 430px);
+      text-align: center;
+      position: relative;
+    }
+    .topline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: clamp(10px, 2.3vh, 18px);
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 999px;
+      color: #b9c7d5;
+      background: rgba(255,255,255,.045);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #39d6b4; }
+    .logo-wrap {
+      width: clamp(68px, 16vw, 82px);
+      height: clamp(68px, 16vw, 82px);
+      margin: 0 auto 10px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #41e0bd, #ffad60);
+      box-shadow: 0 0 28px rgba(57,214,180,.22);
+    }
+    .logo {
+      width: 100%; height: 100%; display: grid; place-items: center;
+      overflow: hidden; border-radius: 50%; background: #1b2530;
+      color: #f2c28b; font-size: 12px; font-weight: 800;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 8vw, 38px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .subhead {
+      margin: 9px 0 0;
+      color: #c7d1dc;
+      font-size: clamp(14px, 4vw, 17px);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .description {
+      max-width: 360px;
+      margin: 9px auto 16px;
+      color: #9eacbb;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .topics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 auto 17px;
+    }
+    .topic {
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #d4dde5;
+      background: rgba(255,255,255,.045);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .cta {
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 15px;
+      color: #101522;
+      background: linear-gradient(100deg, #4be0be, #9ce8bc 55%, #ffc078);
+      box-shadow: 0 9px 28px rgba(50,211,177,.2);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .01em;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cta:active { transform: scale(.99); }
+    .arrow { font-size: 18px; line-height: 1; }
+    .timer {
+      min-height: 18px;
+      margin: 8px 0 10px;
+      color: #8593a2;
+      font-size: 10px;
+    }
+    .disclaimer {
+      max-width: 365px;
+      margin: 0 auto;
+      color: #7f8b99;
+      font-size: 9px;
+      line-height: 1.45;
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 9px;
+    }
+    .links button {
+      padding: 2px;
+      border: 0;
+      color: #a8b5c2;
+      background: transparent;
+      font: inherit;
+      font-size: 9px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    dialog {
+      width: min(90vw, 410px);
+      max-height: 78dvh;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      color: #e8edf2;
+      background: #18202c;
+      box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    }
+    dialog::backdrop { background: rgba(3,7,12,.75); }
+    dialog h2 { margin: 0 0 10px; font-size: 18px; }
+    dialog p { margin: 0; color: #b8c2cd; font-size: 12px; line-height: 1.6; }
+    .close {
+      margin-top: 16px;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 15px;
+      color: #101522;
+      background: #8de3c5;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-height: 650px) {
+      .topline { margin-bottom: 8px; padding: 6px 10px; }
+      .logo-wrap { margin-bottom: 7px; }
+      .description { margin: 7px auto 11px; }
+      .topics { margin-bottom: 12px; }
+      .cta { min-height: 48px; }
+      .timer { margin: 6px 0 7px; }
+      .links { margin-top: 6px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="layout" aria-label="Intraday Bulls stock market education">
+      <div class="topline"><span class="dot"></span> Telugu Market Learning</div>
+
+      <div class="logo-wrap">
+        <div class="logo">
+          <img src="intra.jpg" alt="Intraday Bulls logo"
+               onerror="this.remove();this.parentElement.textContent='IB';">
+        </div>
+      </div>
+
+      <h1>INTRADAY BULLS</h1>
+      <p class="subhead">స్టాక్ మార్కెట్ విషయాలు — సులభంగా నేర్చుకోండి</p>
+      <p class="description">
+        Market basics, chart reading మరియు risk management గురించి
+        విద్యా సమాచారం Teluguలో తెలుసుకోండి.
+      </p>
+
+      <div class="topics" aria-label="Learning topics">
+        <span class="topic">📊 Market Basics</span>
+        <span class="topic">📈 Chart Learning</span>
+        <span class="topic">🛡️ Risk Awareness</span>
+      </div>
+
+      <a class="cta" id="joinBtn"
+         href="https://t.me/+yHMfWxT0M8s4OTBl">
+        <span>Telegram Channelలో Join అవ్వండి</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="timer" id="timer" aria-live="polite">
+        5 సెకన్లలో Telegram తెరుచుకుంటుంది · ఇప్పుడే వెళ్లడానికి బటన్ నొక్కండి
+      </p>
+
+      <p class="disclaimer">
+        విద్యా ప్రయోజనాల కోసం మాత్రమే. ఇది పెట్టుబడి సలహా లేదా కొనుగోలు/అమ్మకం సూచన కాదు.
+        మార్కెట్‌లో నష్టభయం ఉంటుంది; నిర్ణయాలు స్వయంగా పరిశీలించి తీసుకోండి.
+      </p>
+
+      <nav class="links" aria-label="Legal information">
+        <button type="button" data-policy="privacy">Privacy Policy</button>
+        <button type="button" data-policy="terms">Terms</button>
+        <button type="button" data-policy="disclaimer">Disclaimer</button>
+      </nav>
+    </section>
+  </main>
+
+  <dialog id="policyDialog">
+    <h2 id="policyTitle"></h2>
+    <p id="policyText"></p>
+    <button class="close" type="button" id="closeDialog">Close</button>
+  </dialog>
+
+  <script>
+    const telegramUrl = "https://t.me/+yHMfWxT0M8s4OTBl";
+    const joinBtn = document.getElementById("joinBtn");
+    const timerText = document.getElementById("timer");
+    let secondsLeft = 5;
+
+    // Subscribe fires only when the visitor clicks the CTA.
+    joinBtn.addEventListener("click", function () {
+      clearInterval(redirectTimer);
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Subscribe");
+      }
+    });
+
+    // Automatic redirect does not fire a pixel event.
+    const redirectTimer = setInterval(function () {
+      secondsLeft -= 1;
+      if (secondsLeft <= 0) {
+        clearInterval(redirectTimer);
+        window.location.href = telegramUrl;
+        return;
+      }
+      timerText.textContent =
+        secondsLeft + " సెకన్లలో Telegram తెరుచుకుంటుంది · ఇప్పుడే వెళ్లడానికి బటన్ నొక్కండి";
+    }, 1000);
+
+    const policyContent = {
+      privacy: {
+        title: "Privacy Policy",
+        text: "ఈ పేజీ సందర్శనను కొలవడానికి Meta Pixel ఉపయోగించబడుతుంది. CTA నొక్కినప్పుడు Subscribe event పంపబడుతుంది. Telegramలో చేరిన తర్వాత, ఆ ప్లాట్‌ఫారమ్ యొక్క గోప్యతా విధానం వర్తిస్తుంది. ఈ పేజీ ద్వారా వ్యక్తిగత ఆర్థిక సమాచారం అడగబడదు."
+      },
+      terms: {
+        title: "Terms",
+        text: "ఈ పేజీలోని సమాచారం సాధారణ విద్యా ప్రయోజనాల కోసం మాత్రమే. కంటెంట్ లేదా కమ్యూనిటీకి యాక్సెస్ ఎప్పుడైనా మారవచ్చు. Telegramకు వెళ్లిన తర్వాత ఆ ప్లాట్‌ఫారమ్ నిబంధనలు వర్తిస్తాయి."
+      },
+      disclaimer: {
+        title: "Disclaimer",
+        text: "ఇక్కడి కంటెంట్ పెట్టుబడి, ట్రేడింగ్, పన్ను లేదా చట్టపరమైన సలహా కాదు. లాభాలు హామీ ఇవ్వబడవు. మార్కెట్‌లో నష్టభయం ఉంటుంది; ఏ నిర్ణయమైనా మీ స్వంత పరిశీలనతో తీసుకోండి."
+      }
+    };
+
+    const policyDialog = document.getElementById("policyDialog");
+    document.querySelectorAll("[data-policy]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const content = policyContent[button.dataset.policy];
+        document.getElementById("policyTitle").textContent = content.title;
+        document.getElementById("policyText").textContent = content.text;
+        policyDialog.showModal();
+      });
+    });
+    document.getElementById("closeDialog").addEventListener("click", function () {
+      policyDialog.close();
+    });
+  </script>
+</body>
+</html>
